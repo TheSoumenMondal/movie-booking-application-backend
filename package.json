@@ -14,9 +14,13 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "body-parser": "^2.2.1",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "http-status-code": "^2.1.0",
+    "http-status-codes": "^2.3.0",
+    "lint-staged": "^16.2.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
@@ -29,5 +33,11 @@
     "prettier": "^3.7.4",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.50.1"
+  },
+  "lint-staged": {
+    "*.{js,ts,json}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
   }
 }

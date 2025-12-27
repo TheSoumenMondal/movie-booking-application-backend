@@ -24,7 +24,7 @@ export default defineConfig([
       'no-useless-concat': 'error',
       'no-useless-return': 'error',
       'no-constant-condition': 'warn',
-      'no-unused-vars': ['warn', { argsIgnorePattern: 'req|res|next|__' }],
+      'no-unused-vars': ['error', { argsIgnorePattern: 'req|res|next|__' }],
       //* Enhance Readability
       indent: ['error', 2, { SwitchCase: 1 }],
       'no-mixed-spaces-and-tabs': 'warn',

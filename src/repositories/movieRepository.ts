@@ -1,0 +1,24 @@
+import MovieModel from '../models/movieModel.js';
+import type { CreateMovieDataType } from '../validator/movieValidator.js';
+import { convertToMongooseId } from '../utils/parseToMongooseId.js';
+
+class MovieRepository {
+  async createMovie(data: CreateMovieDataType) {
+    const movie = await MovieModel.create({
+      title: data.title,
+      description: data.description,
+      casts: data.casts.map((id) => convertToMongooseId(id)),
+      posterUrl: data.posterUrl,
+      releaseDate: data.releaseDate,
+      director: convertToMongooseId(data.director),
+      genres: data.genres,
+      duration: data.duration,
+      languages: data.languages,
+      releaseStatus: data.releaseStatus,
+      trailerUrl: data.trailerUrl,
+    });
+    return movie;
+  }
+}
+
+export default MovieRepository;

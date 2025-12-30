@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { createUserSchema } from '../validator/userValidator.js';
 import ValidationError from '../errors/ValidationError.js';
-import asynHandler from '../utils/asyncHandler.js';
+import asyncHandler from '../utils/asyncHandler.js';
 import UserService from '../services/userService.js';
 import UserRepository from '../repositories/userRepository.js';
 import { StatusCodes } from 'http-status-codes';
@@ -9,7 +9,7 @@ import { StatusCodes } from 'http-status-codes';
 const userRepository = new UserRepository();
 const userService = new UserService(userRepository);
 
-export const createUser = asynHandler(async (req: Request, res: Response) => {
+export const createUser = asyncHandler(async (req: Request, res: Response) => {
   const body = req.body;
   const result = createUserSchema.safeParse(body);
   if (!result.success) {

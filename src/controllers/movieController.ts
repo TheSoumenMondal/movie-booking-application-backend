@@ -26,4 +26,23 @@ export const createMovie = asyncHandler(async (req: Request, res: Response) => {
   });
 });
 
-export default { createMovie };
+export const getMovies = asyncHandler(async (req, res) => {
+  const id = req.query.id;
+  if (typeof id !== 'string' || id.trim() === '') {
+    const movies = await movieService.getMovie();
+    res.status(StatusCodes.OK).json({
+      success: true,
+      data: movies,
+      message: 'Movies fetched successfully',
+      error: null,
+    });
+    return;
+  }
+  const movie = await movieService.getMovie(id);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: movie,
+    message: 'Movie fetched successfully',
+    error: null,
+  });
+});

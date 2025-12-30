@@ -65,3 +65,17 @@ export const updateMovie = asyncHandler(async (req, res) => {
     error: null,
   });
 });
+
+export const deleteMovie = asyncHandler(async (req, res) => {
+  const id = req.params.id;
+  if (!id || id.trim() === '') {
+    throw new ValidationError('Movie ID is required');
+  }
+  await movieService.deleteMovie(id);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: null,
+    message: 'Movie deleted successfully',
+    error: null,
+  });
+});

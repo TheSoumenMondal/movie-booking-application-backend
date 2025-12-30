@@ -37,6 +37,13 @@ class MovieService {
     }
     return this.movieRepository.updateMovie(id, data);
   }
+
+  async deleteMovie(id: string) {
+    if (!id || !checkValidMongooseId(id)) {
+      throw new ValidationError('Invalid movie ID');
+    }
+    return this.movieRepository.deleteMovie(id);
+  }
 }
 
 export default MovieService;

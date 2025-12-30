@@ -42,6 +42,11 @@ class MovieRepository {
     );
     return updatedMovie;
   }
+
+  async deleteMovie(id: string) {
+    const deletedMovie = await MovieModel.findByIdAndDelete(convertToMongooseId(id));
+    return deletedMovie;
+  }
 }
 
 export default MovieRepository;

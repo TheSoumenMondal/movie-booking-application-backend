@@ -1,5 +1,5 @@
 import MovieModel from '../models/movieModel.js';
-import type { CreateMovieDataType } from '../validator/movieValidator.js';
+import type { CreateMovieDataType, UpdateMovieDataType } from '../validator/movieValidator.js';
 import { convertToMongooseId } from '../utils/mongoose.js';
 
 class MovieRepository {
@@ -28,6 +28,19 @@ class MovieRepository {
   async getMovieById(id: string) {
     const movie = await MovieModel.findById(convertToMongooseId(id));
     return movie;
+  }
+
+  async updateMovie(id: string, data: UpdateMovieDataType) {
+    const updatedMovie = await MovieModel.findByIdAndUpdate(
+      convertToMongooseId(id),
+      {
+        ...data,
+        casts: data.casts ? data.casts.map((castId) => convertToMongooseId(castId)) : undefined,
+        director: data.director ? convertToMongooseId(data.director) : undefined,
+      },
+      { new: true },
+    );
+    return updatedMovie;
   }
 }
 

@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { createMovieSchema } from '../validator/movieValidator.js';
+import { createMovieSchema, updateMovieSchema } from '../validator/movieValidator.js';
 import ValidationError from '../errors/ValidationError.js';
 import MovieRepository from '../repositories/movieRepository.js';
 import MovieService from '../services/movieService.js';
@@ -43,6 +43,25 @@ export const getMovies = asyncHandler(async (req, res) => {
     success: true,
     data: movie,
     message: 'Movie fetched successfully',
+    error: null,
+  });
+});
+
+export const updateMovie = asyncHandler(async (req, res) => {
+  const id = req.params.id;
+  const data = req.body;
+  const parsedData = updateMovieSchema.safeParse(data);
+  if (!parsedData.success) {
+    throw new ValidationError('Invalid movie data');
+  }
+  if (!id || id.trim() === '') {
+    throw new ValidationError('Movie ID is required');
+  }
+  const updatedMovie = await movieService.updateMovie(id, parsedData.data);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: updatedMovie,
+    message: 'Movie updated successfully',
     error: null,
   });
 });

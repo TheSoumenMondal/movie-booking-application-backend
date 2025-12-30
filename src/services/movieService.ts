@@ -1,7 +1,7 @@
 import ValidationError from '../errors/ValidationError.js';
 import type MovieRepository from '../repositories/movieRepository.js';
 import { checkValidMongooseId } from '../utils/mongoose.js';
-import type { CreateMovieDataType } from '../validator/movieValidator.js';
+import type { CreateMovieDataType, UpdateMovieDataType } from '../validator/movieValidator.js';
 
 class MovieService {
   public movieRepository: MovieRepository;
@@ -29,6 +29,13 @@ class MovieService {
       throw new ValidationError('Invalid movie ID');
     }
     return this.movieRepository.getMovieById(id);
+  }
+
+  async updateMovie(id: string, data: UpdateMovieDataType) {
+    if (!id || !checkValidMongooseId(id)) {
+      throw new ValidationError('Invalid movie ID');
+    }
+    return this.movieRepository.updateMovie(id, data);
   }
 }
 

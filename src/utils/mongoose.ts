@@ -1,9 +1,11 @@
 import mongoose from 'mongoose';
 
 export const convertToMongooseId = (id: string) => {
-  return new mongoose.Types.ObjectId(id);
+  const convertedId = new mongoose.Types.ObjectId(id);
+  return convertedId;
 };
 
 export const checkValidMongooseId = (id: string) => {
-  return mongoose.Types.ObjectId.isValid(id);
+  const isValid = mongoose.Types.ObjectId.isValid(id);
+  return isValid;
 };

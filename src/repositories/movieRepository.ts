@@ -1,6 +1,7 @@
 import MovieModel from '../models/movieModel.js';
 import type { CreateMovieDataType, UpdateMovieDataType } from '../validator/movieValidator.js';
 import { convertToMongooseId } from '../utils/mongoose.js';
+import ValidationError from '../errors/ValidationError.js';
 
 class MovieRepository {
   async createMovie(data: CreateMovieDataType) {
@@ -44,6 +45,10 @@ class MovieRepository {
   }
 
   async deleteMovie(id: string) {
+    const movie = await this.getMovieById(id);
+    if (!movie) {
+      throw new ValidationError('Movie not found');
+    }
     const deletedMovie = await MovieModel.findByIdAndDelete(convertToMongooseId(id));
     return deletedMovie;
   }

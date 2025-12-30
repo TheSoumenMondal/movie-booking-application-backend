@@ -28,14 +28,22 @@ class MovieService {
     if (!checkValidMongooseId(id)) {
       throw new ValidationError('Invalid movie ID');
     }
-    return this.movieRepository.getMovieById(id);
+    const movie = await this.movieRepository.getMovieById(id);
+    if (!movie) {
+      throw new ValidationError('Movie not found');
+    }
+    return movie;
   }
 
   async updateMovie(id: string, data: UpdateMovieDataType) {
     if (!id || !checkValidMongooseId(id)) {
       throw new ValidationError('Invalid movie ID');
     }
-    return this.movieRepository.updateMovie(id, data);
+    const updatedMovie = await this.movieRepository.updateMovie(id, data);
+    if (!updatedMovie) {
+      throw new ValidationError('Movie not found');
+    }
+    return updatedMovie;
   }
 
   async deleteMovie(id: string) {

@@ -16,4 +16,11 @@ export const createTheaterSchema = z.object({
   numberOfScreens: z.number().min(1, 'There must be at least one screen in the theater'),
 });
 
+export const addMovieToTheaterSchema = z.object({
+  moviesPlaying: z
+    .array(z.string().length(24, 'Each movie ID must be a valid 24-character MongoDB ObjectId'))
+    .min(1, 'At least one movie ID is required'),
+});
+
 export type CreateTheaterInput = z.infer<typeof createTheaterSchema>;
+export type AddMovieToTheaterInput = z.infer<typeof addMovieToTheaterSchema>;

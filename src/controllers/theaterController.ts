@@ -3,7 +3,7 @@ import ValidationError from '../errors/ValidationError.js';
 import TheaterRepository from '../repositories/theatorRepository.js';
 import TheaterService from '../services/theaterService.js';
 import asyncHandler from '../utils/asyncHandler.js';
-import { createTheaterSchema } from '../validator/theaterValidator.js';
+import { addMovieToTheaterSchema, createTheaterSchema } from '../validator/theaterValidator.js';
 
 const theaterRepository = new TheaterRepository();
 const theaterService = new TheaterService(theaterRepository);
@@ -43,6 +43,26 @@ export const getSingleTheater = asyncHandler(async (req, res) => {
     success: true,
     data: theater,
     message: 'Theater fetched successfully',
+    error: null,
+  });
+});
+
+export const addMovieToTheater = asyncHandler(async (req, res) => {
+  const data = req.body;
+  const parsedData = addMovieToTheaterSchema.safeParse(data);
+  if (!parsedData.success) {
+    throw new ValidationError('Invalid movie IDs');
+  }
+  const { moviesPlaying } = parsedData.data;
+  const theaterId = req.params.id;
+  if (!theaterId) {
+    throw new ValidationError('Theater ID is required');
+  }
+  const result = await theaterService.addMoviesToTheater(theaterId, moviesPlaying);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: result,
+    message: 'Movies added to theater successfully',
     error: null,
   });
 });

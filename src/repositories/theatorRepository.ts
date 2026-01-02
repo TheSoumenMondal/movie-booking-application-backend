@@ -1,5 +1,6 @@
 import ValidationError from '../errors/ValidationError.js';
 import TheaterModel from '../models/theaterModel.js';
+import { convertToMongooseId } from '../utils/mongoose.js';
 import type { CreateTheaterInput } from '../validator/theaterValidator.js';
 
 class TheaterRepository {
@@ -32,6 +33,24 @@ class TheaterRepository {
 
   async getSingleTheater(theaterId: string) {
     const theater = await TheaterModel.findById(theaterId);
+    if (!theater) {
+      throw new ValidationError('Theater not found');
+    }
+    return theater;
+  }
+
+  async addMoviesToTheater(theaterId: string, movieIds: string[]) {
+    const theater = await TheaterModel.findByIdAndUpdate(
+      theaterId,
+      {
+        $addToSet: {
+          moviesPlaying: {
+            $each: movieIds.map((id) => convertToMongooseId(id)),
+          },
+        },
+      },
+      { new: true },
+    );
     if (!theater) {
       throw new ValidationError('Theater not found');
     }

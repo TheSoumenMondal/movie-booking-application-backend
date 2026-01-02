@@ -22,5 +22,8 @@ export const addMovieToTheaterSchema = z.object({
     .min(1, 'At least one movie ID is required'),
 });
 
+export const updateTheaterSchema = createTheaterSchema.partial();
+
 export type CreateTheaterInput = z.infer<typeof createTheaterSchema>;
 export type AddMovieToTheaterInput = z.infer<typeof addMovieToTheaterSchema>;
+export type UpdateTheaterInput = z.infer<typeof updateTheaterSchema>;

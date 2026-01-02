@@ -1,7 +1,7 @@
 import ValidationError from '../errors/ValidationError.js';
 import TheaterModel from '../models/theaterModel.js';
 import { convertToMongooseId } from '../utils/mongoose.js';
-import type { CreateTheaterInput } from '../validator/theaterValidator.js';
+import type { CreateTheaterInput, UpdateTheaterInput } from '../validator/theaterValidator.js';
 
 class TheaterRepository {
   async getAllTheaters() {
@@ -31,6 +31,24 @@ class TheaterRepository {
     return theater;
   }
 
+  async updateTheater(theaterId: string, theaterData: UpdateTheaterInput) {
+    const theater = await TheaterModel.findByIdAndUpdate(theaterId, theaterData, {
+      new: true,
+    });
+    if (!theater) {
+      throw new ValidationError('Theater not found');
+    }
+    return theater;
+  }
+
+  async deleteTheater(theaterId: string) {
+    const theater = await TheaterModel.findByIdAndDelete(theaterId);
+    if (!theater) {
+      throw new ValidationError('Theater not found');
+    }
+    return theater;
+  }
+
   async getSingleTheater(theaterId: string) {
     const theater = await TheaterModel.findById(theaterId);
     if (!theater) {
@@ -46,6 +64,24 @@ class TheaterRepository {
         $addToSet: {
           moviesPlaying: {
             $each: movieIds.map((id) => convertToMongooseId(id)),
+          },
+        },
+      },
+      { new: true },
+    );
+    if (!theater) {
+      throw new ValidationError('Theater not found');
+    }
+    return theater;
+  }
+
+  async removeMoviesFromTheater(theaterId: string, movieIds: string[]) {
+    const theater = await TheaterModel.findByIdAndUpdate(
+      theaterId,
+      {
+        $pull: {
+          moviesPlaying: {
+            $in: movieIds.map((id) => convertToMongooseId(id)),
           },
         },
       },

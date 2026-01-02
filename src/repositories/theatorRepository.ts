@@ -1,0 +1,34 @@
+import ValidationError from '../errors/ValidationError.js';
+import TheaterModel from '../models/theaterModel.js';
+import type { CreateTheaterInput } from '../validator/theaterValidator.js';
+
+class TheaterRepository {
+  async getAllTheaters() {
+    return TheaterModel.find();
+  }
+
+  async createTheater(theaterData: CreateTheaterInput) {
+    const existingTheater = await TheaterModel.findOne({
+      name: theaterData.name,
+      city: theaterData.city,
+      address: theaterData.address,
+    });
+
+    if (existingTheater) {
+      throw new ValidationError('Theater already exists');
+    }
+    const theater = await TheaterModel.create({
+      name: theaterData.name,
+      description:
+        theaterData.description ?? 'This is a great place to watch your favorite movies.',
+      city: theaterData.city,
+      pincode: theaterData.pincode,
+      address: theaterData.address,
+      numberOfScreens: theaterData.numberOfScreens,
+    });
+
+    return theater;
+  }
+}
+
+export default TheaterRepository;

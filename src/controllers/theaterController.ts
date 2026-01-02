@@ -22,3 +22,13 @@ export const createTheater = asyncHandler(async (req, res) => {
     error: null,
   });
 });
+
+export const getAllTheaters = asyncHandler(async (req, res) => {
+  const theaters = await theaterService.getAllTheaters();
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: theaters,
+    message: 'Theaters fetched successfully',
+    error: null,
+  });
+});

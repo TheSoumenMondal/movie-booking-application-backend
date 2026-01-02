@@ -1,7 +1,8 @@
 import express from 'express';
-import { createTheater } from '../../controllers/theaterController.js';
+import { createTheater, getAllTheaters } from '../../controllers/theaterController.js';
 
 const theaterRouter = express.Router();
 theaterRouter.post('/', createTheater);
+theaterRouter.get('/', getAllTheaters);
 
 export default theaterRouter;

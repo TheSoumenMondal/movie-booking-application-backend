@@ -10,6 +10,10 @@ class TheaterService {
     const theater = await this.theaterRepository.createTheater(theaterData);
     return theater;
   }
+  async getAllTheaters() {
+    const theaters = await this.theaterRepository.getAllTheaters();
+    return theaters;
+  }
 }
 
 export default TheaterService;

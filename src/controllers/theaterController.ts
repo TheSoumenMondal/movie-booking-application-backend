@@ -32,3 +32,17 @@ export const getAllTheaters = asyncHandler(async (req, res) => {
     error: null,
   });
 });
+
+export const getSingleTheater = asyncHandler(async (req, res) => {
+  const theaterId = req.params.id;
+  if (!theaterId) {
+    throw new ValidationError('Theater ID is required');
+  }
+  const theater = await theaterService.getSingleTheater(theaterId);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: theater,
+    message: 'Theater fetched successfully',
+    error: null,
+  });
+});

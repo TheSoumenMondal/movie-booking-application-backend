@@ -14,6 +14,10 @@ class TheaterService {
     const theaters = await this.theaterRepository.getAllTheaters();
     return theaters;
   }
+  async getSingleTheater(theaterId: string) {
+    const theater = await this.theaterRepository.getSingleTheater(theaterId);
+    return theater;
+  }
 }
 
 export default TheaterService;

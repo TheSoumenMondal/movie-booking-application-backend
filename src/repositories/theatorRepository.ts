@@ -29,6 +29,14 @@ class TheaterRepository {
 
     return theater;
   }
+
+  async getSingleTheater(theaterId: string) {
+    const theater = await TheaterModel.findById(theaterId);
+    if (!theater) {
+      throw new ValidationError('Theater not found');
+    }
+    return theater;
+  }
 }
 
 export default TheaterRepository;

@@ -63,3 +63,18 @@ export const updateScreen = asyncHandler(async (req, res) => {
     message: 'Screen updated successfully',
   });
 });
+
+export const deleteScreen = asyncHandler(async (req, res) => {
+  const reqParams = req.params;
+  const id = reqParams.id;
+  if (!id || !id?.trim()) {
+    throw new ValidationError('Screen id is required');
+  }
+  await screenService.deleteScreen(id);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: null,
+    error: null,
+    message: 'Screen deleted successfully',
+  });
+});

@@ -32,6 +32,14 @@ class ScreenRepository {
     }
     return screen;
   }
+
+  async deleteScreen(id: string) {
+    const screen = await ScreenModel.findByIdAndDelete(convertToMongooseId(id));
+    if (!screen) {
+      throw new ValidationError('Screen not found');
+    }
+    return screen;
+  }
 }
 
 export default ScreenRepository;

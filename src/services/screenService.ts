@@ -21,6 +21,10 @@ class ScreenService {
     const screen = await this.screenRepository.updateScreen(id, updateData);
     return screen;
   }
+
+  async deleteScreen(id: string) {
+    await this.screenRepository.deleteScreen(id);
+  }
 }
 
 export default ScreenService;

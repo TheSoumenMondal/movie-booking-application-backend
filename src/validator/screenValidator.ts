@@ -5,4 +5,7 @@ export const createScreenDataValidator = z.object({
   screenType: z.enum(['2D', '3D', 'IMAX']),
 });
 
+export const updateScreenDataValidator = createScreenDataValidator.partial();
+
 export type CreateScreenData = z.infer<typeof createScreenDataValidator>;
+export type UpdateScreenData = z.infer<typeof updateScreenDataValidator>;

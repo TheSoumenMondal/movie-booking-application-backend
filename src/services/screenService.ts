@@ -1,5 +1,5 @@
 import type ScreenRepository from '../repositories/screenRepository.js';
-import type { CreateScreenData } from '../validator/screenValidator.js';
+import type { CreateScreenData, UpdateScreenData } from '../validator/screenValidator.js';
 
 class ScreenService {
   screenRepository: ScreenRepository;
@@ -14,6 +14,11 @@ class ScreenService {
 
   async getScreenById(id: string) {
     const screen = await this.screenRepository.getScreenById(id);
+    return screen;
+  }
+
+  async updateScreen(id: string, updateData: UpdateScreenData) {
+    const screen = await this.screenRepository.updateScreen(id, updateData);
     return screen;
   }
 }

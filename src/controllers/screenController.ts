@@ -3,7 +3,10 @@ import ValidationError from '../errors/ValidationError.js';
 import ScreenRepository from '../repositories/screenRepository.js';
 import ScreenService from '../services/screenService.js';
 import asyncHandler from '../utils/asyncHandler.js';
-import { createScreenDataValidator } from '../validator/screenValidator.js';
+import {
+  createScreenDataValidator,
+  updateScreenDataValidator,
+} from '../validator/screenValidator.js';
 
 const screenRepository = new ScreenRepository();
 const screenService = new ScreenService(screenRepository);
@@ -35,5 +38,28 @@ export const getScreenById = asyncHandler(async (req, res) => {
     data: screen,
     error: null,
     message: 'Screen fetched successfully',
+  });
+});
+
+export const updateScreen = asyncHandler(async (req, res) => {
+  const reqParams = req.params;
+  const id = reqParams.id;
+  if (!id || !id?.trim()) {
+    throw new ValidationError('Screen id is required');
+  }
+  const updateData = req.body;
+  if (!updateData || Object.keys(updateData).length === 0) {
+    throw new ValidationError('No data provided for update');
+  }
+  const updateScreenParsedData = updateScreenDataValidator.safeParse(updateData);
+  if (!updateScreenParsedData.success) {
+    throw new ValidationError('Invalid screen update data');
+  }
+  const screen = await screenService.updateScreen(id, updateScreenParsedData.data);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: screen,
+    error: null,
+    message: 'Screen updated successfully',
   });
 });

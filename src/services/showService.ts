@@ -46,6 +46,10 @@ class ShowService {
     }
     return (await this.showRepository.createShow(data)).populate('movieId screenId theaterId');
   }
+
+  async getShowDetailsById(showId: string) {
+    return this.showRepository.getShowDetailsById(showId);
+  }
 }
 
 export default ShowService;

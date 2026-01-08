@@ -1,5 +1,6 @@
 import ValidationError from '../errors/ValidationError.js';
 import Show, { type IShowSchema } from '../models/showModel.js';
+import { convertToMongooseId } from '../utils/mongoose.js';
 import type { createShowDataValidationType } from '../validator/showValidator.js';
 
 class ShowRepository {
@@ -35,6 +36,16 @@ class ShowRepository {
     }
     const newShow = await Show.create(data);
     return newShow.populate('movieId screenId theaterId');
+  }
+
+  async getShowDetailsById(showId: string) {
+    const show = await Show.findById(convertToMongooseId(showId)).populate(
+      'movieId screenId theaterId',
+    );
+    if (!show) {
+      throw new ValidationError('Show not found');
+    }
+    return show;
   }
 }
 

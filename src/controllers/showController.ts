@@ -33,3 +33,18 @@ export const createShow = asyncHandler(async (req, res) => {
     message: 'Show created successfully',
   });
 });
+
+export const getShowDetailsById = asyncHandler(async (req, res) => {
+  const reqParams = req.params;
+  const id = reqParams.id;
+  if (!id || !id?.trim()) {
+    throw new ValidationError('Show id is required');
+  }
+  const show = await showService.getShowDetailsById(id);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: show,
+    error: null,
+    message: 'Show fetched successfully',
+  });
+});

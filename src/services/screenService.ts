@@ -11,6 +11,11 @@ class ScreenService {
     const screen = await this.screenRepository.createScreen(data);
     return screen;
   }
+
+  async getScreenById(id: string) {
+    const screen = await this.screenRepository.getScreenById(id);
+    return screen;
+  }
 }
 
 export default ScreenService;

@@ -22,3 +22,18 @@ export const createScreen = asyncHandler(async (req, res) => {
     message: 'Screen created successfully',
   });
 });
+
+export const getScreenById = asyncHandler(async (req, res) => {
+  const reqParams = req.params;
+  const id = reqParams.id;
+  if (!id || !id?.trim()) {
+    throw new ValidationError('Screen id is required');
+  }
+  const screen = await screenService.getScreenById(id);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: screen,
+    error: null,
+    message: 'Screen fetched successfully',
+  });
+});

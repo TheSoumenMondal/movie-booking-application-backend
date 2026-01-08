@@ -1,0 +1,41 @@
+import ValidationError from '../errors/ValidationError.js';
+import Show, { type IShowSchema } from '../models/showModel.js';
+import type { createShowDataValidationType } from '../validator/showValidator.js';
+
+class ShowRepository {
+  async hasOverlappingShow(screenId: string, startTime: Date, endTime: Date): Promise<boolean> {
+    const overlappingShow = await Show.findOne({
+      screenId: screenId,
+      $or: [
+        {
+          startTime: { $lt: endTime },
+          endTime: { $gt: startTime },
+        },
+        {
+          startTime: { $gte: startTime, $lt: endTime },
+        },
+        {
+          endTime: { $gt: startTime, $lte: endTime },
+        },
+      ],
+    });
+    return overlappingShow !== null;
+  }
+
+  async createShow(data: createShowDataValidationType): Promise<IShowSchema> {
+    const show = await Show.findOne({
+      theaterId: data.theaterId,
+      screenId: data.screenId,
+      movieId: data.movieId,
+      startTime: data.startTime,
+      endTime: data.endTime,
+    });
+    if (show) {
+      throw new ValidationError('Show with the same details already exists.');
+    }
+    const newShow = await Show.create(data);
+    return newShow.populate('movieId screenId theaterId');
+  }
+}
+
+export default ShowRepository;

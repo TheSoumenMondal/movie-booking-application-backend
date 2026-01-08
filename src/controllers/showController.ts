@@ -1,0 +1,35 @@
+import { StatusCodes } from 'http-status-codes';
+import ValidationError from '../errors/ValidationError.js';
+import MovieRepository from '../repositories/movieRepository.js';
+import ScreenRepository from '../repositories/screenRepository.js';
+import ShowRepository from '../repositories/showRepository.js';
+import TheaterRepository from '../repositories/theatorRepository.js';
+import ShowService from '../services/showService.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { createShowDataValidator } from '../validator/showValidator.js';
+
+const showRepository = new ShowRepository();
+const movieRepository = new MovieRepository();
+const theaterRepository = new TheaterRepository();
+const screenRepository = new ScreenRepository();
+const showService = new ShowService(
+  showRepository,
+  movieRepository,
+  theaterRepository,
+  screenRepository,
+);
+
+export const createShow = asyncHandler(async (req, res) => {
+  const data = req.body;
+  const parsedData = createShowDataValidator.safeParse(data);
+  if (!parsedData.success) {
+    throw new ValidationError('Invalid show data');
+  }
+  const show = await showService.createShow(parsedData.data);
+  res.status(StatusCodes.CREATED).json({
+    success: true,
+    data: show,
+    error: null,
+    message: 'Show created successfully',
+  });
+});

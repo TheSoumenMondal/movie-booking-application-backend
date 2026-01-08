@@ -47,6 +47,11 @@ class ShowRepository {
     }
     return show;
   }
+
+  async getAllShowsForATheater(theaterId: string) {
+    const shows = await Show.find({ theaterId }).populate('movieId screenId theaterId');
+    return shows;
+  }
 }
 
 export default ShowRepository;

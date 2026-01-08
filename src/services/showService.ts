@@ -50,6 +50,17 @@ class ShowService {
   async getShowDetailsById(showId: string) {
     return this.showRepository.getShowDetailsById(showId);
   }
+
+  async getAllShowsForATheater(theaterId: string) {
+    if (!theaterId || !theaterId.trim()) {
+      throw new ValidationError('Theater id is required');
+    }
+    const theater = await this.theaterRepository.getSingleTheater(theaterId);
+    if (!theater) {
+      throw new ValidationError('Invalid theater id.');
+    }
+    return this.showRepository.getAllShowsForATheater(theaterId);
+  }
 }
 
 export default ShowService;

@@ -48,3 +48,19 @@ export const getShowDetailsById = asyncHandler(async (req, res) => {
     message: 'Show fetched successfully',
   });
 });
+
+export const getAllShows = asyncHandler(async (req, res) => {
+  const theaterId = req.query.theaterId;
+
+  const theaterIdString = theaterId?.toString() ?? '';
+  if (!theaterId || (typeof theaterId === 'string' && !theaterId.trim())) {
+    throw new ValidationError('Theater id is not valid.');
+  }
+  const shows = await showService.getAllShowsForATheater(theaterIdString);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: shows,
+    error: null,
+    message: 'Shows fetched successfully',
+  });
+});

@@ -73,6 +73,10 @@ class ShowService {
     }
     return this.showRepository.updateShow(showId, updatedData);
   }
+
+  async deleteShow(showId: string) {
+    return this.showRepository.deleteShow(showId);
+  }
 }
 
 export default ShowService;

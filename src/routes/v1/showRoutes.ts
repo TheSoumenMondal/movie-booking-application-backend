@@ -1,6 +1,7 @@
 import express from 'express';
 import {
   createShow,
+  deleteShow,
   getAllShows,
   getShowDetailsById,
   updateShow,
@@ -12,5 +13,6 @@ showRouter.post('/', createShow);
 showRouter.get('/:id', getShowDetailsById);
 showRouter.get('/', getAllShows);
 showRouter.patch('/:id', updateShow);
+showRouter.delete('/:id', deleteShow);
 
 export default showRouter;

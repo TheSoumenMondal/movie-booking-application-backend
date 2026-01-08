@@ -67,6 +67,14 @@ class ShowRepository {
     }
     return newShowData;
   }
+
+  async deleteShow(showId: string) {
+    const deletedShow = await Show.findByIdAndDelete(convertToMongooseId(showId));
+    if (!deletedShow) {
+      throw new ValidationError('Show not found');
+    }
+    return deletedShow;
+  }
 }
 
 export default ShowRepository;

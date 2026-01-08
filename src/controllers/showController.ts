@@ -84,3 +84,18 @@ export const updateShow = asyncHandler(async (req, res) => {
     message: 'Show updated successfully',
   });
 });
+
+export const deleteShow = asyncHandler(async (req, res) => {
+  const reqParams = req.params;
+  const id = reqParams.id;
+  if (!id || !id?.trim()) {
+    throw new ValidationError('Show id is required');
+  }
+  const show = await showService.deleteShow(id);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: show,
+    error: null,
+    message: 'Show deleted successfully',
+  });
+});

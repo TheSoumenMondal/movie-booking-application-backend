@@ -12,18 +12,18 @@ class ScreenService {
     return screen;
   }
 
-  async getScreenById(id: string) {
-    const screen = await this.screenRepository.getScreenById(id);
+  async getScreenById(id: string, theaterId: string) {
+    const screen = await this.screenRepository.getScreenById(id, theaterId);
     return screen;
   }
 
-  async updateScreen(id: string, updateData: UpdateScreenData) {
-    const screen = await this.screenRepository.updateScreen(id, updateData);
+  async updateScreen(id: string, theaterId: string, updateData: UpdateScreenData) {
+    const screen = await this.screenRepository.updateScreen(id, theaterId, updateData);
     return screen;
   }
 
-  async deleteScreen(id: string) {
-    await this.screenRepository.deleteScreen(id);
+  async deleteScreen(id: string, theaterId: string) {
+    await this.screenRepository.deleteScreen(id, theaterId);
   }
 }
 

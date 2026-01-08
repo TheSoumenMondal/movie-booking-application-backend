@@ -32,7 +32,12 @@ export const getScreenById = asyncHandler(async (req, res) => {
   if (!id || !id?.trim()) {
     throw new ValidationError('Screen id is required');
   }
-  const screen = await screenService.getScreenById(id);
+  const theaterId = req.query.theaterId;
+  const theaterIdString = theaterId?.toString() ?? '';
+  if (!theaterId || (typeof theaterId === 'string' && !theaterId.trim())) {
+    throw new ValidationError('Theater id is not valid.');
+  }
+  const screen = await screenService.getScreenById(id, theaterIdString);
   res.status(StatusCodes.OK).json({
     success: true,
     data: screen,
@@ -47,6 +52,13 @@ export const updateScreen = asyncHandler(async (req, res) => {
   if (!id || !id?.trim()) {
     throw new ValidationError('Screen id is required');
   }
+
+  const theaterId = req.query.theaterId;
+  const theaterIdString = theaterId?.toString() ?? '';
+  if (!theaterId || (typeof theaterId === 'string' && !theaterId.trim())) {
+    throw new ValidationError('Theater id is not valid.');
+  }
+
   const updateData = req.body;
   if (!updateData || Object.keys(updateData).length === 0) {
     throw new ValidationError('No data provided for update');
@@ -55,7 +67,7 @@ export const updateScreen = asyncHandler(async (req, res) => {
   if (!updateScreenParsedData.success) {
     throw new ValidationError('Invalid screen update data');
   }
-  const screen = await screenService.updateScreen(id, updateScreenParsedData.data);
+  const screen = await screenService.updateScreen(id, theaterIdString, updateScreenParsedData.data);
   res.status(StatusCodes.OK).json({
     success: true,
     data: screen,
@@ -70,7 +82,12 @@ export const deleteScreen = asyncHandler(async (req, res) => {
   if (!id || !id?.trim()) {
     throw new ValidationError('Screen id is required');
   }
-  await screenService.deleteScreen(id);
+  const theaterId = req.query.theaterId;
+  const theaterIdString = theaterId?.toString() ?? '';
+  if (!theaterId || (typeof theaterId === 'string' && !theaterId.trim())) {
+    throw new ValidationError('Theater id is not valid.');
+  }
+  await screenService.deleteScreen(id, theaterIdString);
   res.status(StatusCodes.OK).json({
     success: true,
     data: null,

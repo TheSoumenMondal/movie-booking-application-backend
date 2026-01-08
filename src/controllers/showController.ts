@@ -6,7 +6,7 @@ import ShowRepository from '../repositories/showRepository.js';
 import TheaterRepository from '../repositories/theatorRepository.js';
 import ShowService from '../services/showService.js';
 import asyncHandler from '../utils/asyncHandler.js';
-import { createShowDataValidator } from '../validator/showValidator.js';
+import { createShowDataValidator, updateShowDataValidator } from '../validator/showValidator.js';
 
 const showRepository = new ShowRepository();
 const movieRepository = new MovieRepository();
@@ -62,5 +62,25 @@ export const getAllShows = asyncHandler(async (req, res) => {
     data: shows,
     error: null,
     message: 'Shows fetched successfully',
+  });
+});
+
+export const updateShow = asyncHandler(async (req, res) => {
+  const reqParams = req.params;
+  const id = reqParams.id;
+  if (!id || !id?.trim()) {
+    throw new ValidationError('Show id is required');
+  }
+  const data = req.body;
+  const parsedData = updateShowDataValidator.safeParse(data);
+  if (!parsedData.success) {
+    throw new ValidationError('Invalid show data');
+  }
+  const show = await showService.updateShow(id, parsedData.data);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: show,
+    error: null,
+    message: 'Show updated successfully',
   });
 });

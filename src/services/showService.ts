@@ -3,7 +3,10 @@ import type MovieRepository from '../repositories/movieRepository.js';
 import type ScreenRepository from '../repositories/screenRepository.js';
 import type ShowRepository from '../repositories/showRepository.js';
 import type TheaterRepository from '../repositories/theatorRepository.js';
-import type { createShowDataValidationType } from '../validator/showValidator.js';
+import type {
+  createShowDataValidationType,
+  updateShowDataValidationType,
+} from '../validator/showValidator.js';
 
 class ShowService {
   showRepository: ShowRepository;
@@ -60,6 +63,15 @@ class ShowService {
       throw new ValidationError('Invalid theater id.');
     }
     return this.showRepository.getAllShowsForATheater(theaterId);
+  }
+
+  async updateShow(showId: string, updatedData: updateShowDataValidationType) {
+    if (updatedData.startTime && updatedData.endTime) {
+      if (new Date(updatedData.endTime) <= new Date(updatedData.startTime)) {
+        throw new ValidationError('Show end time must be after start time.');
+      }
+    }
+    return this.showRepository.updateShow(showId, updatedData);
   }
 }
 

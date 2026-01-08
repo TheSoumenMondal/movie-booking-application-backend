@@ -1,7 +1,10 @@
 import ValidationError from '../errors/ValidationError.js';
 import Show, { type IShowSchema } from '../models/showModel.js';
 import { convertToMongooseId } from '../utils/mongoose.js';
-import type { createShowDataValidationType } from '../validator/showValidator.js';
+import type {
+  createShowDataValidationType,
+  updateShowDataValidationType,
+} from '../validator/showValidator.js';
 
 class ShowRepository {
   async hasOverlappingShow(screenId: string, startTime: Date, endTime: Date): Promise<boolean> {
@@ -51,6 +54,18 @@ class ShowRepository {
   async getAllShowsForATheater(theaterId: string) {
     const shows = await Show.find({ theaterId }).populate('movieId screenId theaterId');
     return shows;
+  }
+
+  async updateShow(showId: string, updatedData: updateShowDataValidationType) {
+    const newShowData = await Show.findByIdAndUpdate(
+      convertToMongooseId(showId),
+      { ...updatedData },
+      { new: true },
+    ).populate('movieId screenId theaterId');
+    if (!newShowData) {
+      throw new ValidationError('Show not found');
+    }
+    return newShowData;
   }
 }
 

@@ -25,6 +25,11 @@ class ScreenService {
   async deleteScreen(id: string, theaterId: string) {
     await this.screenRepository.deleteScreen(id, theaterId);
   }
+
+  async getAllScreensByTheaterId(theaterId: string) {
+    const screens = await this.screenRepository.getAllScreensByTheaterId(theaterId);
+    return screens;
+  }
 }
 
 export default ScreenService;

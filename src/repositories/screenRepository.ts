@@ -57,6 +57,11 @@ class ScreenRepository {
     }
     return screen;
   }
+
+  async getAllScreensByTheaterId(theaterId: string) {
+    const screens = await ScreenModel.find({ theaterId: convertToMongooseId(theaterId) });
+    return screens;
+  }
 }
 
 export default ScreenRepository;

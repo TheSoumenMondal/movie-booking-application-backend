@@ -95,3 +95,18 @@ export const deleteScreen = asyncHandler(async (req, res) => {
     message: 'Screen deleted successfully',
   });
 });
+
+export const getAllScreensByTheaterId = asyncHandler(async (req, res) => {
+  const theaterId = req.query.theaterId;
+  const theaterIdString = theaterId?.toString() ?? '';
+  if (!theaterId || (typeof theaterId === 'string' && !theaterId.trim())) {
+    throw new ValidationError('Theater id is not valid.');
+  }
+  const screens = await screenService.getAllScreensByTheaterId(theaterIdString);
+  res.status(StatusCodes.OK).json({
+    success: true,
+    data: screens,
+    error: null,
+    message: 'Screens fetched successfully',
+  });
+});

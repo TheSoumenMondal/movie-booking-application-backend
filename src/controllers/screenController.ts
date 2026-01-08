@@ -1,0 +1,24 @@
+import { StatusCodes } from 'http-status-codes';
+import ValidationError from '../errors/ValidationError.js';
+import ScreenRepository from '../repositories/screenRepository.js';
+import ScreenService from '../services/screenService.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import { createScreenDataValidator } from '../validator/screenValidator.js';
+
+const screenRepository = new ScreenRepository();
+const screenService = new ScreenService(screenRepository);
+
+export const createScreen = asyncHandler(async (req, res) => {
+  const data = req.body;
+  const screenParsedData = createScreenDataValidator.safeParse(data);
+  if (!screenParsedData.success) {
+    throw new ValidationError('Invalid screen data');
+  }
+  const screen = await screenService.createScreen(screenParsedData.data);
+  res.status(StatusCodes.CREATED).json({
+    success: true,
+    data: screen,
+    error: null,
+    message: 'Screen created successfully',
+  });
+});

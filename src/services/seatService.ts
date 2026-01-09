@@ -11,6 +11,10 @@ class SeatService {
   async createSeatsForAScreen(screenId: string, seatsData: createSeatDataValidationType) {
     return this.seatRepository.createSeatsForAScreen(screenId, seatsData);
   }
+
+  async getSeatsByScreenId(screenId: string) {
+    return this.seatRepository.getSeatsByScreenId(screenId);
+  }
 }
 
 export default SeatService;

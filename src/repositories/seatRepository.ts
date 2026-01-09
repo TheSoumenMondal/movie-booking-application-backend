@@ -26,6 +26,12 @@ class SeatRepository {
 
     return createdSeats;
   }
+
+  async getSeatsByScreenId(screenId: string) {
+    return SeatModel.find({
+      screenId: screenId,
+    });
+  }
 }
 
 export default SeatRepository;

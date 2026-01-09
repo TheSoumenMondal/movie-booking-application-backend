@@ -25,3 +25,17 @@ export const createSeatsForAScreen = asyncHandler(async (req, res) => {
     message: 'Seats created successfully',
   });
 });
+
+export const getSeatsByScreenId = asyncHandler(async (req, res) => {
+  const screenId = req.query.screenId;
+  if (typeof screenId !== 'string') {
+    throw new ValidationError('Invalid screenId');
+  }
+  const seats = await seatService.getSeatsByScreenId(screenId);
+  res.status(200).json({
+    success: true,
+    data: seats,
+    error: null,
+    message: 'Seats fetched successfully',
+  });
+});
